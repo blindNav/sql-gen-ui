@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- No inline script or style. Other origin: the Keycloak server only (token endpoint), filled in by vite.config.ts.
+       Result values and model output are never interpreted as code. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' __OIDC_ORIGIN__; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Text-to-SQL chatbot</title>
+  <link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+<header>
+  <h1>Text-to-SQL chatbot</h1>
+  <div id="session" hidden>
+    <span id="who"></span>
+    <button id="logout" type="button" class="secondary">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <section id="login-view" hidden>
+    <div class="card">
+      <h2>Sign in</h2>
+      <p>You sign in on the Keycloak page of realm <code id="realm"></code>; this page never sees your password.</p>
+      <button id="login" type="button">Sign in with Keycloak</button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <section id="chat-view" hidden>
+    <form id="chat-form">
+      <label for="question">Question</label>
+      <textarea id="question" name="question" rows="3" maxlength="1000" required
+                placeholder="e.g. Doanh thu hóa đơn bán theo nhóm khách hàng"></textarea>
+      <div class="row">
+        <label class="inline"><input id="execute" type="checkbox" checked> Run the query</label>
+        <span class="hint">Ctrl+Enter to ask</span>
+        <button id="ask-button" type="submit">Ask</button>
+      </div>
+    </form>
+    <div id="answers" aria-live="polite"></div>
+  </section>
+
+  <p id="status" class="meta" hidden></p>
+</main>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

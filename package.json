@@ -1,0 +1,23 @@
+{
+  "name": "sql-gen-ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Light chat UI of the sql-gen Text-to-SQL chatbot: Keycloak sign-in (authorization code + PKCE) and POST /api/chat",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "oidc-client-ts": "3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}
